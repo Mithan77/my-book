@@ -1,0 +1,578 @@
+openapi: 3.0.0
+info:
+  title: Physical AI Book RAG Chatbot API
+  description: API for the Retrieval Augmented Generation chatbot that answers questions about the Physical AI & Humanoid Robotics book content
+  version: 1.0.0
+  contact:
+    name: Physical AI Book Development Team
+    email: team@physicalai-book.example
+
+servers:
+  - url: https://api.physicalai-book.example/v1
+    description: Production server
+  - url: https://staging-api.physicalai-book.example/v1
+    description: Staging server
+
+paths:
+  /chat:
+    post:
+      summary: Send a message to the RAG chatbot
+      description: Submit a user query about the Physical AI book content and receive a response with relevant context
+      operationId: sendMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Successful response from the chatbot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKeyAuth: []
+
+  /chat/history:
+    get:
+      summary: Retrieve chat history
+      description: Get the history of messages in a conversation
+      operationId: getChatHistory
+      parameters:
+        - name: conversationId
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The ID of the conversation to retrieve
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+          description: Maximum number of messages to return
+      responses:
+        '200':
+          description: Successfully retrieved chat history
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatHistoryResponse'
+        '400':
+          description: Bad request - invalid parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Conversation not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKeyAuth: []
+
+  /embeddings/search:
+    post:
+      summary: Search book content using embeddings
+      description: Find relevant content in the book based on semantic similarity to the query
+      operationId: searchContent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Successfully found relevant content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKeyAuth: []
+
+  /content/chapters:
+    get:
+      summary: List all book chapters
+      description: Retrieve a list of all chapters in the Physical AI book
+      operationId: listChapters
+      responses:
+        '200':
+          description: Successfully retrieved chapter list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterListResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKeyAuth: []
+
+  /content/chapters/{chapterId}:
+    get:
+      summary: Get specific chapter content
+      description: Retrieve the content of a specific chapter by its ID
+      operationId: getChapter
+      parameters:
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the chapter to retrieve
+      responses:
+        '200':
+          description: Successfully retrieved chapter content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterResponse'
+        '404':
+          description: Chapter not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKeyAuth: []
+
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: The user's message/query
+          example: "Explain the perception-action loop in humanoid robots"
+        conversationId:
+          type: string
+          description: Optional conversation ID to maintain context
+          example: "conv-12345-abcde"
+        context:
+          type: string
+          description: Optional context to constrain the search (e.g., chapter ID)
+          example: "ch3-perception-action"
+        includeCitations:
+          type: boolean
+          description: Whether to include citations in the response
+          default: true
+
+    ChatResponse:
+      type: object
+      required:
+        - response
+        - conversationId
+        - sources
+      properties:
+        response:
+          type: string
+          description: The chatbot's response to the user's message
+          example: "The perception-action loop in humanoid robots involves..."
+        conversationId:
+          type: string
+          description: The conversation ID for maintaining context
+          example: "conv-12345-abcde"
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+          description: List of sources used to generate the response
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+          description: Citations referenced in the response
+
+    SearchRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          description: The search query
+          example: "control mechanisms in humanoid robots"
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 20
+          default: 5
+          description: Maximum number of results to return
+        chapterId:
+          type: string
+          description: Optional chapter ID to constrain the search
+          example: "ch4-control-mechanisms"
+
+    SearchResponse:
+      type: object
+      required:
+        - results
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+          description: List of relevant content snippets
+        queryEmbedding:
+          type: array
+          items:
+            type: number
+          description: The embedding vector of the query
+        executionTimeMs:
+          type: number
+          description: Time taken to execute the search in milliseconds
+
+    SearchResult:
+      type: object
+      required:
+        - id
+        - content
+        - chapterId
+        - similarity
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the content snippet
+          example: "snippet-456"
+        content:
+          type: string
+          description: The content snippet that matches the query
+          example: "Control mechanisms in humanoid robots involve feedback loops..."
+        chapterId:
+          type: string
+          description: The ID of the chapter containing this content
+          example: "ch4-control-mechanisms"
+        chapterTitle:
+          type: string
+          description: The title of the chapter containing this content
+          example: "Control Mechanisms in Humanoid Robots"
+        similarity:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Similarity score between the query and content
+          example: 0.87
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+          description: Citations associated with this content
+
+    ChapterListResponse:
+      type: object
+      required:
+        - chapters
+      properties:
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChapterSummary'
+          description: List of all chapters in the book
+
+    ChapterSummary:
+      type: object
+      required:
+        - id
+        - title
+        - description
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+          example: "ch1-foundations"
+        title:
+          type: string
+          description: The title of the chapter
+          example: "Foundations of Physical AI"
+        description:
+          type: string
+          description: Brief description of the chapter content
+          example: "Introduction to Physical AI concepts and embodied intelligence"
+        wordCount:
+          type: integer
+          description: Approximate word count of the chapter
+          example: 1850
+
+    ChapterResponse:
+      type: object
+      required:
+        - id
+        - title
+        - content
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+          example: "ch1-foundations"
+        title:
+          type: string
+          description: The title of the chapter
+          example: "Foundations of Physical AI"
+        content:
+          type: string
+          description: The full content of the chapter in Markdown format
+          example: "# Foundations of Physical AI\n\nPhysical AI represents the intersection of artificial intelligence..."
+        concepts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Concept'
+          description: Key concepts covered in the chapter
+        diagrams:
+          type: array
+          items:
+            $ref: '#/components/schemas/Diagram'
+          description: Diagrams referenced in the chapter
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+          description: Citations used in the chapter
+        wordCount:
+          type: integer
+          description: Approximate word count of the chapter
+          example: 1850
+
+    ChatHistoryResponse:
+      type: object
+      required:
+        - messages
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatMessage'
+          description: List of messages in the conversation
+        conversationId:
+          type: string
+          description: The ID of the conversation
+          example: "conv-12345-abcde"
+
+    ChatMessage:
+      type: object
+      required:
+        - id
+        - role
+        - content
+        - timestamp
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the message
+          example: "msg-789"
+        role:
+          type: string
+          enum: [user, assistant]
+          description: The role of the message sender
+          example: "user"
+        content:
+          type: string
+          description: The content of the message
+          example: "What is the perception-action loop?"
+        timestamp:
+          type: string
+          format: date-time
+          description: The time when the message was sent
+          example: "2025-12-25T10:30:00Z"
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+          description: Sources referenced in the message (for assistant responses)
+
+    Source:
+      type: object
+      required:
+        - id
+        - type
+        - content
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the source
+          example: "source-123"
+        type:
+          type: string
+          enum: [chapter, section, diagram, citation]
+          description: The type of source
+          example: "section"
+        reference:
+          type: string
+          description: Reference to the specific part of the source
+          example: "ch3-s3.2"
+        content:
+          type: string
+          description: Excerpt or summary of the source content
+          example: "The perception-action loop involves continuous sensing..."
+
+    Citation:
+      type: object
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the citation
+          example: "cite-siciliano2017"
+        type:
+          type: string
+          enum: [academic, industry, technical-report, video]
+          description: The type of citation
+          example: "academic"
+        authors:
+          type: array
+          items:
+            type: string
+          description: List of authors
+          example: ["Siciliano, B.", "Khatib, O."]
+        title:
+          type: string
+          description: Title of the cited work
+          example: "Springer Handbook of Robotics"
+        journal:
+          type: string
+          description: Journal or conference name
+          example: "Springer"
+        year:
+          type: integer
+          description: Publication year
+          example: 2017
+        link:
+          type: string
+          format: uri
+          description: URL to the source
+          example: "https://doi.org/10.1007/978-3-319-32552-1"
+
+    Concept:
+      type: object
+      required:
+        - id
+        - name
+        - definition
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the concept
+          example: "concept-embodied-intelligence"
+        name:
+          type: string
+          description: Name of the concept
+          example: "Embodied Intelligence"
+        definition:
+          type: string
+          description: Clear definition of the concept
+          example: "Intelligence that emerges through interaction with the physical environment"
+        explanation:
+          type: string
+          description: Detailed explanation of the concept
+          example: "Embodied intelligence suggests that intelligent behavior arises from the interaction between an agent and its environment..."
+
+    Diagram:
+      type: object
+      required:
+        - id
+        - title
+        - filePath
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the diagram
+          example: "diag-control-loop"
+        title:
+          type: string
+          description: Title of the diagram
+          example: "Perception-Action Control Loop"
+        description:
+          type: string
+          description: Description of what the diagram illustrates
+          example: "Diagram showing the feedback loop between perception, planning, and action"
+        type:
+          type: string
+          enum: [kinematics, control-loop, sensor-fusion, actuator-layout, morphology]
+          description: Type of diagram
+          example: "control-loop"
+        filePath:
+          type: string
+          description: Path to the diagram file
+          example: "/static/diagrams/control-loop.svg"
+        altText:
+          type: string
+          description: Alternative text for accessibility
+          example: "Diagram showing perception input, planning process, action output, and feedback loop"
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+          example: "INVALID_INPUT"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "The request body contains invalid parameters"
+        details:
+          type: object
+          description: Additional error details (optional)
+          example: {"field": "message", "reason": "required"}
+
+  securitySchemes:
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication and rate limiting

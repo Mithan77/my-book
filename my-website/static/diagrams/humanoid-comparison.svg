@@ -1,0 +1,161 @@
+<svg width="1000" height="700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="white"/>
+
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-family="Arial" fill="black">Comparison of Leading Humanoid Robots</text>
+
+  <!-- Column Headers -->
+  <text x="150" y="70" text-anchor="middle" font-size="14" font-family="Arial" fill="black">Tesla Optimus</text>
+  <text x="350" y="70" text-anchor="middle" font-size="14" font-family="Arial" fill="black">Boston Dynamics Atlas</text>
+  <text x="550" y="70" text-anchor="middle" font-size="14" font-family="Arial" fill="black">Figure 01</text>
+  <text x="750" y="70" text-anchor="middle" font-size="14" font-family="Arial" fill="black">Agility Digit</text>
+
+  <!-- Robot Silhouettes -->
+  <!-- Tesla Optimus -->
+  <g transform="translate(150, 100)">
+    <!-- Head -->
+    <circle cx="0" cy="-80" r="15" fill="#d0e6f8" stroke="black" stroke-width="1"/>
+    <!-- Torso -->
+    <rect x="-15" y="-65" width="30" height="70" fill="#d0e6f8" stroke="black" stroke-width="1"/>
+    <!-- Arms -->
+    <line x1="-15" y1="-50" x2="-40" y2="-30" stroke="black" stroke-width="3"/>
+    <line x1="15" y1="-50" x2="40" y2="-30" stroke="black" stroke-width="3"/>
+    <!-- Legs -->
+    <line x1="-10" y1="5" x2="-15" y2="60" stroke="black" stroke-width="3"/>
+    <line x1="10" y1="5" x2="15" y2="60" stroke="black" stroke-width="3"/>
+    <!-- Label -->
+    <text x="0" y="80" text-anchor="middle" font-size="12" font-family="Arial" fill="black">General Purpose</text>
+  </g>
+
+  <!-- Boston Dynamics Atlas -->
+  <g transform="translate(350, 100)">
+    <!-- Head -->
+    <circle cx="0" cy="-80" r="15" fill="#e6f3ff" stroke="black" stroke-width="1"/>
+    <!-- Torso -->
+    <rect x="-15" y="-65" width="30" height="70" fill="#e6f3ff" stroke="black" stroke-width="1"/>
+    <!-- Arms -->
+    <line x1="-15" y1="-50" x2="-40" y2="-30" stroke="black" stroke-width="3"/>
+    <line x1="15" y1="-50" x2="40" y2="-30" stroke="black" stroke-width="3"/>
+    <!-- Legs -->
+    <line x1="-10" y1="5" x2="-15" y2="60" stroke="black" stroke-width="3"/>
+    <line x1="10" y1="5" x2="15" y2="60" stroke="black" stroke-width="3"/>
+    <!-- Label -->
+    <text x="0" y="80" text-anchor="middle" font-size="12" font-family="Arial" fill="black">Dynamic Motion</text>
+  </g>
+
+  <!-- Figure 01 -->
+  <g transform="translate(550, 100)">
+    <!-- Head -->
+    <circle cx="0" cy="-80" r="15" fill="#c0e0ff" stroke="black" stroke-width="1"/>
+    <!-- Torso -->
+    <rect x="-15" y="-65" width="30" height="70" fill="#c0e0ff" stroke="black" stroke-width="1"/>
+    <!-- Arms -->
+    <line x1="-15" y1="-50" x2="-40" y2="-30" stroke="black" stroke-width="3"/>
+    <line x1="15" y1="-50" x2="40" y2="-30" stroke="black" stroke-width="3"/>
+    <!-- Legs -->
+    <line x1="-10" y1="5" x2="-15" y2="60" stroke="black" stroke-width="3"/>
+    <line x1="10" y1="5" x2="15" y2="60" stroke="black" stroke-width="3"/>
+    <!-- Label -->
+    <text x="0" y="80" text-anchor="middle" font-size="12" font-family="Arial" fill="black">Human-Centered</text>
+  </g>
+
+  <!-- Agility Digit -->
+  <g transform="translate(750, 100)">
+    <!-- Torso with package -->
+    <rect x="-15" y="-65" width="30" height="70" fill="#a0d0ff" stroke="black" stroke-width="1"/>
+    <!-- Arms holding package -->
+    <line x1="-15" y1="-50" x2="-35" y2="-10" stroke="black" stroke-width="3"/>
+    <line x1="15" y1="-50" x2="35" y2="-10" stroke="black" stroke-width="3"/>
+    <!-- Package -->
+    <rect x="-20" y="-25" width="40" height="20" fill="#f0d0a0" stroke="black" stroke-width="1"/>
+    <!-- Legs -->
+    <line x1="-10" y1="5" x2="-15" y2="60" stroke="black" stroke-width="3"/>
+    <line x1="10" y1="5" x2="15" y2="60" stroke="black" stroke-width="3"/>
+    <!-- Label -->
+    <text x="0" y="80" text-anchor="middle" font-size="12" font-family="Arial" fill="black">Logistics</text>
+  </g>
+
+  <!-- Comparison Features -->
+  <g transform="translate(50, 220)">
+    <!-- Feature 1: Primary Focus -->
+    <text x="0" y="0" font-size="12" font-family="Arial" fill="black" font-weight="bold">Primary Focus:</text>
+    <text x="150" y="0" text-anchor="middle" font-size="11" font-family="Arial" fill="black">General Purpose</text>
+    <text x="350" y="0" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Dynamic Motion</text>
+    <text x="550" y="0" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Human Collaboration</text>
+    <text x="750" y="0" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Logistics/Delivery</text>
+
+    <!-- Feature 2: Locomotion -->
+    <text x="0" y="30" font-size="12" font-family="Arial" fill="black" font-weight="bold">Locomotion:</text>
+    <text x="150" y="30" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Bipedal</text>
+    <text x="350" y="30" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Highly Dynamic</text>
+    <text x="550" y="30" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Stable Bipedal</text>
+    <text x="750" y="30" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Efficient Bipedal</text>
+
+    <!-- Feature 3: Manipulation -->
+    <text x="0" y="60" font-size="12" font-family="Arial" fill="black" font-weight="bold">Manipulation:</text>
+    <text x="150" y="60" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Dexterous Hands</text>
+    <text x="350" y="60" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Advanced</text>
+    <text x="550" y="60" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Human-like</text>
+    <text x="750" y="60" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Package Handling</text>
+
+    <!-- Feature 4: AI Integration -->
+    <text x="0" y="90" font-size="12" font-family="Arial" fill="black" font-weight="bold">AI Integration:</text>
+    <text x="150" y="90" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Tesla Autonomy</text>
+    <text x="350" y="90" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Advanced Control</text>
+    <text x="550" y="90" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Human Interaction</text>
+    <text x="750" y="90" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Navigation &amp; Control</text>
+
+    <!-- Feature 5: Commercial Status -->
+    <text x="0" y="120" font-size="12" font-family="Arial" fill="black" font-weight="bold">Commercial Status:</text>
+    <text x="150" y="120" text-anchor="middle" font-size="11" font-family="Arial" fill="black">In Development</text>
+    <text x="350" y="120" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Research Platform</text>
+    <text x="550" y="120" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Partnerships</text>
+    <text x="750" y="120" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Pilot Programs</text>
+
+    <!-- Feature 6: Notable Partners -->
+    <text x="0" y="150" font-size="12" font-family="Arial" fill="black" font-weight="bold">Notable Partners:</text>
+    <text x="150" y="150" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Tesla Internal</text>
+    <text x="350" y="150" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Various Research</text>
+    <text x="550" y="150" text-anchor="middle" font-size="11" font-family="Arial" fill="black">BMW, Microsoft</text>
+    <text x="750" y="150" text-anchor="middle" font-size="11" font-family="Arial" fill="black">Ford, Amazon</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(50, 400)">
+    <text x="0" y="0" font-size="14" font-family="Arial" fill="black" font-weight="bold">Design Philosophy Comparison:</text>
+
+    <!-- Tesla Optimus -->
+    <rect x="0" y="20" width="15" height="15" fill="#d0e6f8" stroke="black" stroke-width="1"/>
+    <text x="25" y="32" font-size="11" font-family="Arial" fill="black">Tesla Optimus - General Purpose</text>
+
+    <!-- Boston Dynamics Atlas -->
+    <rect x="0" y="45" width="15" height="15" fill="#e6f3ff" stroke="black" stroke-width="1"/>
+    <text x="25" y="57" font-size="11" font-family="Arial" fill="black">Boston Dynamics Atlas - Dynamic Motion</text>
+
+    <!-- Figure 01 -->
+    <rect x="0" y="70" width="15" height="15" fill="#c0e0ff" stroke="black" stroke-width="1"/>
+    <text x="25" y="82" font-size="11" font-family="Arial" fill="black">Figure 01 - Human-Centered</text>
+
+    <!-- Agility Digit -->
+    <rect x="0" y="95" width="15" height="15" fill="#a0d0ff" stroke="black" stroke-width="1"/>
+    <text x="25" y="107" font-size="11" font-family="Arial" fill="black">Agility Digit - Logistics Focus</text>
+  </g>
+
+  <!-- Key Similarities -->
+  <g transform="translate(50, 520)">
+    <text x="0" y="0" font-size="14" font-family="Arial" fill="black" font-weight="bold">Key Similarities:</text>
+    <text x="0" y="20" font-size="11" font-family="Arial" fill="black">• Bipedal locomotion for human environments</text>
+    <text x="0" y="40" font-size="11" font-family="Arial" fill="black">• Human-like form factor for compatibility</text>
+    <text x="0" y="60" font-size="11" font-family="Arial" fill="black">• Advanced control systems for balance</text>
+    <text x="0" y="80" font-size="11" font-family="Arial" fill="black">• Integration of perception, planning, and control</text>
+  </g>
+
+  <!-- Key Differences -->
+  <g transform="translate(50, 620)">
+    <text x="0" y="0" font-size="14" font-family="Arial" fill="black" font-weight="bold">Key Differences:</text>
+    <text x="0" y="20" font-size="11" font-family="Arial" fill="black">• Primary application focus (general vs. specialized)</text>
+    <text x="0" y="40" font-size="11" font-family="Arial" fill="black">• Technical approach (AI vs. dynamics vs. collaboration)</text>
+    <text x="0" y="60" font-size="11" font-family="Arial" fill="black">• Commercial strategy (internal vs. partnerships)</text>
+  </g>
+</svg>
